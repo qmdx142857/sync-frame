@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package msg;
+option java_outer_classname = "MsgProtocol";
+option java_multiple_files = false;
+
+/* 客户端→服务器：请求移动 */
+message MoveReq {
+  int64 playerId = 1;
+  int64 dx = 2;
+  int64 dy = 3;
+}
+
+/* 服务器→客户端：单玩家移动回执（可选） */
+message MoveRsp {
+  int64 playerId = 1;
+  int64 x = 2;
+  int64 y = 3;
+}
+
+/* 单玩家快照 */
+message PlayerSnap {
+  int64 playerId = 1;
+  int64 x = 2;
+  int64 y = 3;
+  int64 hp = 4;
+}
+
+/* 服务器→客户端：每帧广播 */
+message SyncFrame {
+  int32 frameId = 1;
+  repeated PlayerSnap players = 2;
+}
